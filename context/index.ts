@@ -6,6 +6,7 @@ import {DuneService} from "./service/dune-service"
 import {DuneSyncService} from "./service/dune-sync-service"
 import {StrategyService} from './service/strategy-service'
 import {MetricPublisher} from "./service/metric-publisher"
+import {describeDatabase} from "./db/describe-database"
 
 export type Context = {
 	connectionString: string
@@ -22,7 +23,7 @@ export type Context = {
 
 export async function createContext(): Promise<Context> {
 	const connectionString = process.env.DATABASE_URL || "postgresql://postgres:mysecretpassword@localhost:5432/postgres"
-	console.log("Connecting to " + connectionString)
+	console.log("Connecting to " + describeDatabase(connectionString))
 	const connectionPool = new Pool({ connectionString })
 
 	const ethRunner = new ethers.JsonRpcProvider(process.env.ETHEREUM_RPC_URL || "https://eth.llamarpc.com")
