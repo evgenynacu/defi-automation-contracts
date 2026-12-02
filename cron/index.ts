@@ -224,24 +224,24 @@ async function runJobs() {
 		// 	}),
 		// 	"checking wstETH-WETH rate"
 		// )
-		logAsync(
-			syncService.syncData({
-				type: "swap-rate",
-				fromToken: USDe_ADDRESS,
-				toToken: sUSDe_ADDRESS,
-				amount: 100000000000000000000000n,
-			}),
-			"checking USDe-sUSDe rate"
-		)
-		logAsync(
-			syncService.syncData({
-				type: "swap-rate",
-				fromToken: sUSDe_ADDRESS,
-				toToken: USDe_ADDRESS,
-				amount: 100000000000000000000000n,
-			}),
-			"checking sUSDe-USDe rate"
-		)
+		// logAsync(
+		// 	syncService.syncData({
+		// 		type: "swap-rate",
+		// 		fromToken: USDe_ADDRESS,
+		// 		toToken: sUSDe_ADDRESS,
+		// 		amount: 100000000000000000000000n,
+		// 	}),
+		// 	"checking USDe-sUSDe rate"
+		// )
+		// logAsync(
+		// 	syncService.syncData({
+		// 		type: "swap-rate",
+		// 		fromToken: sUSDe_ADDRESS,
+		// 		toToken: USDe_ADDRESS,
+		// 		amount: 100000000000000000000000n,
+		// 	}),
+		// 	"checking sUSDe-USDe rate"
+		// )
 		logAsync(
 			syncService.syncData({
 				type: "swap-rate",
