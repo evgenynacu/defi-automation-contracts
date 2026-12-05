@@ -107,6 +107,14 @@ export const routePoolV4LiquidityGauge = new Gauge({
 	labelNames: ['stage', 'venue'],
 })
 
+// Chain is part of the key, not decoration: the same asset has its own oracle on every chain, and
+// two of them under one label set would overwrite each other with near-identical prices.
+export const assetPriceGauge = new Gauge({
+	name: 'asset_price_usd',
+	help: "Asset price in USD from Aave's oracle, the price the protocol liquidates against",
+	labelNames: ['token', 'chain'],
+})
+
 export const pendleImpliedRateGauge = new Gauge({
 	name: 'pendle_implied_rate',
 	help: 'Implied rate of pendle PT',
@@ -128,5 +136,6 @@ register.registerMetric(aaveV4SupplyLeftGauge)
 register.registerMetric(aaveV4SupplyCapGauge)
 register.registerMetric(aaveV4BorrowableGauge)
 register.registerMetric(borrowApyGauge)
+register.registerMetric(assetPriceGauge)
 register.registerMetric(routePoolLiquidityGauge)
 register.registerMetric(routePoolV4LiquidityGauge)

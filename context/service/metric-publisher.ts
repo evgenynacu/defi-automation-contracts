@@ -17,6 +17,7 @@ import {
 	aaveV4SupplyCapGauge,
 	aaveV4BorrowableGauge,
 	borrowApyGauge,
+	assetPriceGauge,
 	routePoolLiquidityGauge,
 	routePoolV4LiquidityGauge,
 } from "../metrics/registry"
@@ -116,6 +117,13 @@ export class MetricPublisher {
 				if (data.ltv !== undefined) {
 					ltvGauge.set(labels, data.ltv)
 				}
+				return
+			}
+			case "asset-price": {
+				assetPriceGauge.set(
+					{ token: findToken(request.token) || request.token, chain: String(request.chainId) },
+					data.result,
+				)
 				return
 			}
 			case "compound-borrow-rate": {

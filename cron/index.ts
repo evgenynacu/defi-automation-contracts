@@ -11,7 +11,8 @@ import {
 	USDS,
 	USDT_ADDRESS,
 	USDG,
-	syrupUSDG
+	syrupUSDG,
+	WETH_ADDRESS
 } from "../common/addresses"
 import {AAVE_V4_HUBS, AAVE_V4_SPOKES, getSpokeName} from "../common/aave-v4/addresses"
 import {address, toAddress} from "../common/types"
@@ -91,6 +92,16 @@ const WATCHED_COMPOUND_MARKETS: { chainId: number, comet: address, market: strin
 	},
 ]
 
+/**
+ * Assets to report a USD price for.
+ *
+ * Taken from Aave's oracle, so it is the price the protocol would liquidate against rather than a
+ * spot quote from one venue — which makes it the number that actually matters next to a health factor.
+ */
+const WATCHED_ASSET_PRICES: { chainId: number, token: address }[] = [
+	{ chainId: 1, token: toAddress(WETH_ADDRESS) },
+]
+
 async function runJobs() {
 	console.log("Starting cron jobs")
 
@@ -164,6 +175,13 @@ async function runJobs() {
 			logAsync(
 				syncService.syncData({ type: "morpho-health-factor", ...position }),
 				`checking morpho health factor ${marketIds[position.marketId] || position.marketId}`,
+			)
+		}
+
+		for (const asset of WATCHED_ASSET_PRICES) {
+			logAsync(
+				syncService.syncData({ type: "asset-price", ...asset }),
+				`checking price of ${findToken(asset.token) || asset.token}`,
 			)
 		}
 

@@ -18,6 +18,7 @@ import {getAaveV4Capacity} from "../aave-v4/get-capacity-data";
 import {getMorphoBorrowRate} from "../../common/get-morpho-borrow-rate";
 import {getCompoundBorrowRate} from "../../common/get-compound-borrow-rate";
 import {getMorphoHealthFactor} from "../../common/get-morpho-health-factor";
+import {getAssetPrice} from "../../common/get-asset-price";
 import {getPoolLiquidity, PoolSource} from "../../common/get-pool-liquidity";
 
 export class DataService {
@@ -35,6 +36,8 @@ export class DataService {
 			return getMorphoBorrowRate(this.ethRunner, request.marketId)
 		} else if (request.type === "morpho-health-factor") {
 			return getMorphoHealthFactor(this.ethRunner, request.marketId, request.owner)
+		} else if (request.type === "asset-price") {
+			return getAssetPrice(this.getRunner(request.chainId), request.chainId, request.token)
 		} else if (request.type === "compound-borrow-rate") {
 			return getCompoundBorrowRate(this.getRunner(request.chainId), request.comet)
 		} else if (request.type === "pool-liquidity") {
@@ -200,6 +203,7 @@ export type DataRequest =
 	| MorphoBorrowRateRequest
 	| CompoundBorrowRateRequest
 	| MorphoHealthFactorRequest
+	| AssetPriceRequest
 	| PoolLiquidityRequest
 	| PendleImpliedRateRequest
 	| SwapRateRequest
@@ -249,6 +253,18 @@ export type MorphoHealthFactorRequest = {
 	type: "morpho-health-factor"
 	marketId: `0x${string}`
 	owner: address
+}
+
+/**
+ * USD price of an asset, from Aave's oracle on that chain.
+ *
+ * Chain is part of the request because each one runs its own oracle, so "the price of ETH" is really
+ * the price that chain's protocol would liquidate against.
+ */
+export type AssetPriceRequest = {
+	type: "asset-price"
+	chainId: number
+	token: address
 }
 
 /**
